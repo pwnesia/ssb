@@ -25,7 +25,7 @@ func New(opt *Options) {
 		go func() {
 			defer swg.Done()
 			for pass := range job {
-				for i := 0; i < opt.retries; i++ {
+				for i := 0; i <= opt.retries; i++ {
 					if opt.run(pass) {
 						break
 					}
@@ -47,9 +47,9 @@ func (opt *Options) run(password string) bool {
 	cfg := ssb.New(opt.user, password, opt.timeout)
 
 	con, err := ssb.Connect(opt.host, opt.port, cfg)
-	if err != nil {
+	if err != "" {
 		if opt.verbose {
-			gologger.Errorf("Failed '%s': %s.", password, err.Error())
+			gologger.Errorf("Failed '%s': %s.", password, err)
 		}
 	}
 

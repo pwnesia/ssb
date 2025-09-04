@@ -56,6 +56,12 @@ Need [go1.14+](https://golang.org/doc/install#download) compiler installed and c
      Verbose mode.
 ```
 
+### Example:
+
+```bash
+ssb -w wordlist.txt -t 1m -c 1000 -v=true root@localhost
+```
+
 ## License
 
 This program is free software: you can redistribute it and/or modify it under the terms of the [Apache license](https://github.com/kitabisa/ssb/blob/master/LICENSE). Kitabisa SSB and any contributions are Copyright © by Dwi Siswanto 2020.

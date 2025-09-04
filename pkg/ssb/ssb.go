@@ -20,11 +20,11 @@ func New(username string, password string, timeout time.Duration) *ssh.ClientCon
 }
 
 // Connect for dialing to SSH server
-func Connect(host string, port int, config *ssh.ClientConfig) (bool, error) {
+func Connect(host string, port int, config *ssh.ClientConfig) (bool, string) {
 	client, err := ssh.Dial("tcp", fmt.Sprintf("%s:%d", host, port), config)
 	if err != nil {
-		return false, err
+		return false, err.Error()
 	}
 	_ = client.Close()
-	return true, nil
+	return true, ""
 }

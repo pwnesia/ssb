@@ -3,14 +3,14 @@ package runner
 import "time"
 
 var (
-  opt   *Options
-  uhost []string
-  vld   bool
+	opt   *Options
+	uhost []string
+	vld   bool
 )
 
 const (
-  version = "v0.1.0"
-  banner  = `
+	version = "v0.1.0"
+	banner  = `
              _
      ` + version + ` | |
      ___ ___| |__
@@ -22,7 +22,7 @@ Secure Shell Bruteforcer
   infosec@kitabisa.com
 
 `
-  usage = `Usage:
+	usage = `Usage:
   ssb [-p port] [-w wordlist.txt] [-t timeout]
       [-c concurrent] [-o output] [user@]hostname
 
@@ -43,8 +43,8 @@ Options:
      Verbose mode.
 
 Examples:
-  ssb -w wordlist.txt -t 1m -c 1000 root@localhost
+  ssb -w wordlist.txt -t 1m -c 1000 -v=true root@localhost
 
 `
-  timeout = 30 * time.Second
+	timeout = 30 * time.Second
 )
